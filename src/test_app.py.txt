@@ -1,0 +1,18 @@
+from crypto_core import encrypt_message, decrypt_message
+from time_lock import can_access
+from datetime import datetime, timedelta
+import time
+
+msg = "Hello Secret"
+passphrase = "test123"
+
+unlock_time = datetime.now() + timedelta(seconds=5)
+
+encrypted = encrypt_message(msg, passphrase)
+print("Encrypted:", encrypted)
+
+time.sleep(6)
+
+if can_access(unlock_time):
+    decrypted = decrypt_message(encrypted, passphrase)
+    print("Decrypted:", decrypted)

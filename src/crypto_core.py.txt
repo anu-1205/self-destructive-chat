@@ -1,0 +1,17 @@
+import hashlib
+from cryptography.fernet import Fernet
+import base64
+
+def generate_key(passphrase):
+    hash = hashlib.sha256(passphrase.encode()).digest()
+    return base64.urlsafe_b64encode(hash)
+
+def encrypt_message(message, passphrase):
+    key = generate_key(passphrase)
+    f = Fernet(key)
+    return f.encrypt(message.encode())
+
+def decrypt_message(ciphertext, passphrase):
+    key = generate_key(passphrase)
+    f = Fernet(key)
+    return f.decrypt(ciphertext).decode()

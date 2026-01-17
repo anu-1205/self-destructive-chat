@@ -1,0 +1,7 @@
+from datetime import datetime, timedelta
+
+def can_access(unlock_time):
+    return datetime.now() >= unlock_time
+
+def destroy_time(read_time, delay):
+    return read_time + timedelta(seconds=delay)
